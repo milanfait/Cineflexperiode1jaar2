@@ -7,14 +7,12 @@ body {
     font-size: 1em;
     font-family: Arial, 'sans-serif', Verdana;
 }
-
 body.home div.background {
     /*background-image: url('../img/achtergrond.webp');*/
     /*background-repeat: no-repeat;*/
     /*background-size: cover;*/
     /*height:100vh;*/
 }
-
 /*------------------------------- MENU -----------------------*/
 ul {
     list-style-type: none;
