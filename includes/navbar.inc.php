@@ -21,8 +21,11 @@ include "connection/connection.php";
             <a href="#">Horror</a>
             <a href="#">Kind</a>
         </div>
-
     </li>
+    <li>
+        <a href="index.php?page=registreren">Registratie</a>
+    </li>
+
 
 <!--    <li  class="right">-->
 <!--        <a href="#home">Maak een accuont</a>-->
