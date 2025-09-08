@@ -24,18 +24,21 @@ else
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 </head>
 
-<body class="<?= $page; ?>">
-<!--    <div class="background"></div>-->
+<body>
 
 <?php
 
 include"includes/navbar.inc.php";
 
 include'includes/alerts.inc.php';
-include"includes/" . $page . ".inc.php";
-
-
 ?>
+<div class="container">
+
+<?php
+include"includes/" . $page . ".inc.php";
+?>
+</div>
+
 
 
 </body>
