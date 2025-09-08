@@ -1,3 +1,8 @@
+:root {
+    --height_navbar: 58px;
+    --color_alert: #f44336;
+}
+
 body {
     background: gainsboro;
     margin: 0;
@@ -7,18 +12,50 @@ body {
     font-size: 1em;
     font-family: Arial, 'sans-serif', Verdana;
 }
-body.home div.background {
-    /*background-image: url('../img/achtergrond.webp');*/
-    /*background-repeat: no-repeat;*/
-    /*background-size: cover;*/
-    /*height:100vh;*/
+
+/*------------------------------- Alerts -----------------------*/
+.container{
+    padding: 10px 20px;
+    padding-top: var(--height_navbar);
 }
+.alert
+{
+    padding: 1.25em;
+    background-color: var(--color_alert);
+    color: white;
+    opacity: 1;
+    transition: opacity 0.6s;
+    margin-bottom: 0.063em;
+    text-align: center;
+    margin-top: var(--height_navbar);
+}
+
+.alert.success {background-color: #04AA6D;}
+
+.closebtn
+{
+    margin-left: 0.938em;
+    color: black;
+    font-weight: bold;
+    float: right;
+    font-size: 1.375em;
+    line-height: 1.25em;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.closebtn:hover
+{
+    color: gray;
+}
+
 /*------------------------------- MENU -----------------------*/
+
 ul {
     list-style-type: none;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    /*overflow: hidden;*/
     background-color: black;
     top: 0;
     left:0;
@@ -27,24 +64,27 @@ ul {
     overflow: visible;
     z-index: 1;
 }
-li {
+.navbar{
+    height: var(--height_navbar);
+}
+.navbar li {
     float: left;
     margin: 5px;
 }
-.right{
+.navbar .right{
     float: right;
 }
-li a, .dropbtn {
+.navbar a, .dropbtn {
     display: inline-block;
     color: white;
     text-align: center;
     padding: 14px 16px;
     text-decoration: none;
 }
-li a:hover, .dropdown:hover .dropbtn {
-    background-color: red;
+.navbar li a:hover, .dropdown:hover .dropbtn {
+    background-color: var(--color_alert);
 }
-li.dropdown {
+.navbar li.dropdown {
     display: inline-block;
 }
 .dropdown-content {
@@ -86,11 +126,8 @@ img {vertical-align: middle;}
 /* Slideshow container */
 .slideshow-container {
     max-width: 1000px;
-    /*width: 100vw;*/
-    /*height: 100vh;*/
     position: relative;
     margin: auto;
-    top:58px;
     /*overflow-x: hidden;*/
 }
 
@@ -151,4 +188,73 @@ img{
 }
 .punt{
     text-align: center;
+}
+
+/*------------------------------- Log in -----------------------*/
+h1{
+    margin: 20px;
+}
+
+form {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 500px;
+}
+
+form.registreren {
+    margin: 0 auto;
+}
+
+fieldset {
+    border: 1px solid #ccc;
+    /*padding: 16px 0;*/
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+}
+
+fieldset > legend {
+    font-weight: 800;
+    font-size: 1.2em;
+    color: var(--color_alert);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: #333;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="nummer"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background-color: #f1f1f1;
+    color: #555;
+    box-sizing: border-box;
+}
+
+.aanmelden_login {
+    background-color: black;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    box-sizing: border-box;
 }
