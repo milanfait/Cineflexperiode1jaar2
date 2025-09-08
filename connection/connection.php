@@ -2,7 +2,7 @@
 $servername = "localhost"; // or your DB host
 $username = "root";        // your DB username
 $password = "";            // your DB password
-$dbname = "gamepc";  // your database name
+$dbname = "cineflex";  // your database name
 
 try {
     // Create a new PDO connection
