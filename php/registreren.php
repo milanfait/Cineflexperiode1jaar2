@@ -10,12 +10,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         if ($check->rowCount() > 0) {
             $_SESSION['error'] = 'E-mailadres bestaat al.';
-//            header('Location: ../index.php');
+            header('Location: ../index.php?page=registreren');
+            exit();
         };
 
 
         // Wachtwoord check
-        if ($_POST['wachtwoord'] !== $_POST['confirmPassword']) {
+        if ($_POST['wachtwoord'] !== $_POST['wachtwoord2']) {
             $_SESSION['error'] = 'Wachtwoorden komen niet overeen.';
             header('Location: ../index.php?page=registreren');
             exit();
@@ -44,7 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':geboortedatum' => $_POST['geboortedatum'],
             ':geslacht' => $_POST['geslacht'],
             ':telefoonnummer' => $_POST['telefoonnummer'],
-            ':roleid' => $_POST['roleid'] ?? 1
+            ':roleid' => $_POST['roleid'] ?? 5
         ]);
 
         $_SESSION['user_id'] = $pdo->lastInsertId();

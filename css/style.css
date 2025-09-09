@@ -17,6 +17,7 @@ body {
 .container{
     padding: 10px 20px;
     padding-top: var(--height_navbar);
+
 }
 .alert
 {
@@ -233,6 +234,8 @@ label {
     font-weight: 600;
 }
 
+input[type="number"],
+input[type="date"],
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -257,4 +260,35 @@ input[type="nummer"] {
     border: 1px solid #ccc;
     border-radius: 8px;
     box-sizing: border-box;
+}
+
+/*-------------------Wachtwoord ogen------------------*/
+
+#password {
+    display: flex;
+    flex-direction: row;
+}
+
+#password > div:first-child {
+    flex-grow: 1;
+}
+
+#password-toggle {
+    cursor: pointer;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 8px;
+}
+
+#password-toggle > img {
+    border: 0;
+    width: 32px;
+}
+
+#password-toggle:not(.readable) > img.eye-closed {
+    display: none;
+}
+
+#password-toggle.readable > img.eye-open {
+    display: none;
 }

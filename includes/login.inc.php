@@ -4,7 +4,7 @@ include "connection/connection.php";
 
 ?>
 
-<div class="login-container">
+<div class="login_container">
     <h1>Inloggen</h1>
     <?php if (isset($_SESSION['error'])) { ?>
         <div class="alert alert-danger"><?php echo $_SESSION['error']; unset($_SESSION['error']); ?></div>
