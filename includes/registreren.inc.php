@@ -36,48 +36,52 @@ unset($_SESSION['error']);
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" id="floatingInfix" name="tussenvoegsel">
                             <label for="floatingInfix" class="form-label">Infix</label>
+                            <input type="text" class="form-control" id="floatingInfix" name="tussenvoegsel">
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name="achternaam" id="floatingLastname"  required>
                             <label for="floatingLastname" class="form-label">Last name</label>
+                            <input type="text" class="form-control" name="achternaam" id="floatingLastname"  required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="date" class="form-control" name="geboortedatum" id="floatingBirthdate" required>
                             <label for="floatingBirthdate" class="form-label">Birthday</label>
+                            <input type="date" class="form-control" name="geboortedatum" id="floatingBirthdate" required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name="geslacht" id="floatingGender" required>
                             <label for="floatingGender" class="form-label">Gender</label>
+                            <input type="text" class="form-control" name="geslacht" id="floatingGender" required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="number" class="form-control" name="telefoonnummer" id="floatingPhonenumber"  required>
                             <label for="floatingPhonenumber" class="form-label">Phone number</label>
+                            <input type="number" class="form-control" name="telefoonnummer" id="floatingPhonenumber"  required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="email" class="form-control" name="email" id="floatingEmail" required>
                             <label for="floatingEmail" class="form-label">Email</label>
+                            <input type="email" class="form-control" name="email" id="floatingEmail" required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control" id="wachtwoord" name="wachtwoord"  required>
+
                             <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="wachtwoord" name="wachtwoord"  required>
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="password" class="form-control" id="wachtwoord2" name="wachtwoord2" required>
+
                             <label for="repeatPassword" class="form-label">Confirm password</label>
+                            <input type="password" class="form-control" id="wachtwoord2" name="wachtwoord2" required>
+
                         </div>
 
                         <div class="form-floating mb-3">
-                            <input type="text" class="form-control" name="gebruikersnaam" id="floatingUsername">
                             <label for="floatingUsername" class="form-label">Username</label>
+                            <input type="text" class="form-control" name="gebruikersnaam" id="floatingUsername">
+
                         </div>
 
                         <button type="submit" class="btn btn-primary w-100" id="submitButton">Submit</button>
