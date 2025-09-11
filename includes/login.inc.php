@@ -5,10 +5,14 @@ include "connection/connection.php";
 ?>
 
 <div class="login_container">
-    <h1>Inloggen</h1>
+
     <?php if (isset($_SESSION['error'])) { ?>
         <div class="alert alert-danger"><?php echo $_SESSION['error']; unset($_SESSION['error']); ?></div>
+    <?php }else if (isset($_SESSION['succes'])){?>
+        <div class="alert succes"><?php echo $_SESSION['succes']; unset($_SESSION['succes']); ?></div>
     <?php } ?>
+
+    <h1>Inloggen</h1>
     <form action="php/login.php" method="post" class="registreren">
         <div class="form-group">
             <label for="email">E-mailadres:</label>

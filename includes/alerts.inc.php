@@ -11,12 +11,12 @@ if(isset($_SESSION['error'])){ ?>
 ?>
 
 <?php
-if(isset($_SESSION['success'])){ ?>
-    <div class="alert success">
+if(isset($_SESSION['succes'])){ ?>
+    <div class="alert succes">
         <span class="closebtn" onclick="this.parentElement.style.display='none';">&times;</span>
-        <strong></strong><?php echo $_SESSION['success'] ?>
+        <strong></strong><?php echo $_SESSION['succes'] ?>
     </div>
     <?php
-    unset($_SESSION['success']);
+    unset($_SESSION['succes']);
 }
 ?>
