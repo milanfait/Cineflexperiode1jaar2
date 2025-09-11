@@ -2,6 +2,7 @@
 session_start();
 include("../connection/connection.php");
 
+$wachtwoord = $_POST['wachtwoord'];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
@@ -14,6 +15,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             exit();
         };
 
+        if (strlen($wachtwoord) < 8) {
+            $_SESSION['error'] = "Wachtwoord moet minimaal 8 tekens bevatten.";
+            header('Location: ../index.php?page=registreren');
+            exit();
+
+        } elseif (!preg_match('/[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]/', $wachtwoord)) {
+            $_SESSION['error'] = "Wachtwoord moet minstens één speciaal teken bevatten.";
+            header('Location: ../index.php?page=registreren');
+            exit();
+        }
 
         // Wachtwoord check
         if ($_POST['wachtwoord'] !== $_POST['wachtwoord2']) {
@@ -45,13 +56,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             ':geboortedatum' => $_POST['geboortedatum'],
             ':geslacht' => $_POST['geslacht'],
             ':telefoonnummer' => $_POST['telefoonnummer'],
-            ':roleid' => $_POST['roleid'] ?? 5
+            ':roleid' => $_POST['roleid'] ?? 1
         ]);
 
         $_SESSION['user_id'] = $pdo->lastInsertId();
+
         $_SESSION['succes'] = 'Registratie succesvol! Je kunt nu inloggen.';
-
-
         header('Location: ../index.php?page=login');
         exit();
 

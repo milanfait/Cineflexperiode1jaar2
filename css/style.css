@@ -31,7 +31,11 @@ body {
     margin-top: var(--height_navbar);
 }
 
-.alert.success {background-color: #04AA6D;}
+/*.alert.danger{*/
+/*    background-color: var(--color_alert);*/
+/*}*/
+.alert.succes {
+    background-color: #04AA6D;}
 
 .closebtn
 {
@@ -228,6 +232,7 @@ fieldset > legend {
 }
 
 label {
+    margin: 15px;
     display: block;
     margin-bottom: 6px;
     color: #333;
