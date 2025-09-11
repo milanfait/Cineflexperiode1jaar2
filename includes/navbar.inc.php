@@ -32,7 +32,7 @@ include "connection/connection.php";
 </ul>
 
 <?php }
-elseif ($_SESSION['role']== 5){?>
+elseif ($_SESSION['role']== 1){?>
     <ul class="navbar" id="navbar">
         <li>
             <a href="index.php?page=home">Home</a>
@@ -60,37 +60,7 @@ elseif ($_SESSION['role']== 5){?>
         </li>
     </ul>
 <?php }
-elseif ($_SESSION['role']== 6){?>
-
-    <ul class="navbar" id="navbar">
-        <li>
-            <a href="index.php?page=home">Home</a>
-        </li>
-
-        <li class="dropdown">
-
-            <a href="javascript:void(0)" class="dropbtn">
-                Films
-            </a>
-
-            <div class="dropdown-content">
-                <a href="#">Actie</a>
-                <a href="#">Komedie</a>
-                <a href="#">Drama</a>
-                <a href="#">Horror</a>
-                <a href="#">Kind</a>
-            </div>
-
-        </li>
-        <li class="right dropdown">
-            <a href="php/uitlog.php" class="dropbtn">
-                Uitloggen
-            </a>
-        </li>
-    </ul>
-
-<?php }
-elseif ($_SESSION['role']== 7){?>
+elseif ($_SESSION['role']== 2){?>
 
     <ul class="navbar" id="navbar">
         <li>
@@ -120,7 +90,37 @@ elseif ($_SESSION['role']== 7){?>
     </ul>
 
 <?php }
-elseif ($_SESSION['role']== 8){?>
+elseif ($_SESSION['role']== 3){?>
+
+    <ul class="navbar" id="navbar">
+        <li>
+            <a href="index.php?page=home">Home</a>
+        </li>
+
+        <li class="dropdown">
+
+            <a href="javascript:void(0)" class="dropbtn">
+                Films
+            </a>
+
+            <div class="dropdown-content">
+                <a href="#">Actie</a>
+                <a href="#">Komedie</a>
+                <a href="#">Drama</a>
+                <a href="#">Horror</a>
+                <a href="#">Kind</a>
+            </div>
+
+        </li>
+        <li class="right dropdown">
+            <a href="php/uitlog.php" class="dropbtn">
+                Uitloggen
+            </a>
+        </li>
+    </ul>
+
+<?php }
+elseif ($_SESSION['role']== 4){?>
 
     <ul class="navbar" id="navbar">
         <li>

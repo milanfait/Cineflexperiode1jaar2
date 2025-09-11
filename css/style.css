@@ -228,6 +228,7 @@ fieldset > legend {
 }
 
 label {
+    margin: 15px;
     display: block;
     margin-bottom: 6px;
     color: #333;
