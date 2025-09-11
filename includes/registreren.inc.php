@@ -48,7 +48,8 @@ unset($_SESSION['error']);
                 <div>
                     <label>Wachtwoord *</label>
                     <input type="password" id='wachtwoord' name="wachtwoord" required
-                           placeholder="">
+                           pattern="^(?=.*[!@#$%^&*()_+{}\[\]:;<>,.?~\\/-]).{8,}$"
+                           >
                 </div>
 
                 <div id="password-toggle">
@@ -57,6 +58,7 @@ unset($_SESSION['error']);
                 </div>
 
             </div>
+            <small>Minimaal 8 tekens, inclusief minstens één speciaal teken</small>
         </div>
 
         <div >
