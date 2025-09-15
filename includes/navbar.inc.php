@@ -124,11 +124,11 @@ elseif ($_SESSION['role']== 4){?>
 
     <ul class="navbar" id="navbar">
         <li>
-            <a href="index.php?page=#">Films beheer</a>
+            <a href="index.php?page=film_beheer">Films beheer</a>
         </li>
 
         <li>
-            <a href="index.php?page=#">Manager beheer</a>
+            <a href="index.php?page=admin_overzicht">Manager beheer</a>
         </li>
 
         <li class="right dropdown">
