@@ -7,39 +7,39 @@ unset($_SESSION['error']);
     <div class="login_container">
         <h1>Register</h1>
         <!-- Personal info -->
-        <div >
-            <label for="floatingFirstname" class="form-label">First name *</label>
-            <input type="text" class="form-control" id="floatingFirstname" name="voornaam" required>
+        <div class="form-group">
+            <label>First name *</label>
+            <input type="text" id="floatingFirstname" name="voornaam" required>
         </div>
 
-        <div >
-            <label for="floatingInfix" class="form-label">Infix</label>
-            <input type="text" class="form-control" id="floatingInfix" name="tussenvoegsel">
+        <div class="form-group">
+            <label>Infix</label>
+            <input type="text"  id="floatingInfix" name="tussenvoegsel">
         </div>
 
-        <div >
-            <label for="floatingLastname" class="form-label">Last name *</label>
-            <input type="text" class="form-control" name="achternaam" id="floatingLastname"  required>
+        <div class="form-group">
+            <label>Last name *</label>
+            <input type="text"  name="achternaam" id="floatingLastname"  required>
         </div>
 
-        <div >
-            <label for="floatingBirthdate" class="form-label">Birthday *</label>
-            <input type="date" class="form-control" name="geboortedatum" id="floatingBirthdate" required>
+        <div class="form-group">
+            <label>Birthday *</label>
+            <input type="date"  name="geboortedatum" id="floatingBirthdate" required>
         </div>
 
-        <div >
-            <label for="floatingGender" class="form-label">Gender *</label>
-            <input type="text" class="form-control" name="geslacht" id="floatingGender" required>
+        <div class="form-group">
+            <label>Gender *</label>
+            <input type="text"  name="geslacht" id="floatingGender" required>
         </div>
 
-        <div >
-            <label for="floatingPhonenumber" class="form-label">Phone number *</label>
-            <input type="number" class="form-control" name="telefoonnummer" id="floatingPhonenumber"  required>
+        <div class="form-group">
+            <label>Phone number *</label>
+            <input type="number"  name="telefoonnummer" id="floatingPhonenumber"  required>
         </div>
 
-        <div >
-            <label for="floatingEmail" class="form-label">Email *</label>
-            <input type="email" class="form-control" name="email" id="floatingEmail" required>
+        <div class="form-group">
+            <label>Email *</label>
+            <input type="email"  name="email" id="floatingEmail" required>
         </div>
 
         <div class="form-group">
@@ -61,21 +61,21 @@ unset($_SESSION['error']);
             <small>Minimaal 8 tekens, inclusief minstens één speciaal teken</small>
         </div>
 
-        <div >
+        <div class="form-group">
 
-            <label for="repeatPassword" class="form-label">Confirm password *</label>
-            <input type="password" class="form-control" id="wachtwoord2" name="wachtwoord2" required>
+            <label>Confirm password *</label>
+            <input type="password"  id="wachtwoord2" name="wachtwoord2" required>
         </div>
 
-        <div >
-            <label for="floatingUsername" class="form-label">Username *</label>
-            <input type="text" class="form-control" name="gebruikersnaam" id="floatingUsername" required>
+        <div class="form-group">
+            <label>Username *</label>
+            <input type="text"  name="gebruikersnaam" id="floatingUsername" required>
 
         </div>
 
-        <button type="submit" class="btn btn-primary w-100" id="submitButton">Submit</button>
+        <button type="submit" class="aanmelden_login">Submit</button>
 
-        <div class="mt-3 text-center">
+        <div>
             <a href="index.php?page=login">Already a member? Login here</a>
         </div>
     </div>

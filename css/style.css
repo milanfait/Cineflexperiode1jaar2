@@ -244,7 +244,9 @@ input[type="date"],
 input[type="text"],
 input[type="email"],
 input[type="password"],
-input[type="nummer"] {
+input[type="nummer"],
+select,
+textarea {
     width: 100%;
     padding: 10px;
     border: 1px solid #ccc;
@@ -260,8 +262,11 @@ input[type="nummer"] {
     cursor: pointer;
     font-size: 16px;
     transition: background-color 0.3s ease;
+
     width: 100%;
     padding: 10px;
+    /*margin: 15px 0 15px 0;*/
+
     border: 1px solid #ccc;
     border-radius: 8px;
     box-sizing: border-box;
@@ -296,4 +301,54 @@ input[type="nummer"] {
 
 #password-toggle.readable > img.eye-open {
     display: none;
+}
+
+/*------------------- Tabke ------------------*/
+
+table {
+    width: 80%;
+    margin: 20px auto;
+    border-collapse: collapse;
+    background: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+th, td {
+    cursor: pointer;
+
+    text-align: center;
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: black;
+    color: white;
+    text-transform: uppercase;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+.button {
+    position: fixed; /* Zorgt ervoor dat de knop vast staat */
+    bottom: 20px; /* Afstand vanaf de onderkant */
+    right: 20px; /* Afstand vanaf de rechterkant */
+    background-color: black; /* Blauw als standaardkleur */
+    color: white; /* Witte tekst */
+    padding: 15px 20px; /* Ruimte binnen de knop */
+    border: none;
+    text-decoration: none; /* Geen rand */
+    border-radius: 5px; /* Afgeronde hoeken */
+    font-size: 16px; /* Tekstgrootte */
+    cursor: pointer; /* Cursor verandert in een handje */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Schaduw voor visuele aantrekkelijkheid */
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background: #388E3C;
 }
