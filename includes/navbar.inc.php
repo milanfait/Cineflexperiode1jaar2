@@ -124,7 +124,7 @@ elseif ($_SESSION['role']== 4){?>
 
     <ul class="navbar" id="navbar">
         <li>
-            <a href="index.php?page=film_beheer">Films beheer</a>
+            <a href="index.php?page=film_overzicht">Films beheer</a>
         </li>
 
         <li>
