@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     header('Location: ../index.php?page=manager_overzicht');
                     break;
                 case 4:
-                    header('Location: ../index.php?page=admin_overzicht');
+                    header('Location: ../index.php?page=film_overzicht');
                     break;
                 default:
                     $_SESSION['error'] = 'Onbekende gebruikersrol';

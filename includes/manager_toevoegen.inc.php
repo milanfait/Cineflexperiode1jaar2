@@ -13,7 +13,7 @@ $rollen = $stmt->fetchAll();
 
 <form action="php/manager_toevoegen.php" method="post" class="registreren">
 
-    <input type="hidden" name="id" >
+<!--    <input type="hidden" name="id" >-->
 
     <div class="form-group">
         <label>Voornaam *</label>
