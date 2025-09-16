@@ -1,6 +1,14 @@
 <?php
 include "connection/connection.php";
 
+$sql = "SELECT DISTINCT g.genre_id, g.genre_naam 
+        FROM films f
+        JOIN genre g ON f.genre = g.genre_id
+        ORDER BY g.genre_naam ASC";
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+$genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
 ?>
 <?php if(!isset($_SESSION['role'])){?>
 
@@ -45,11 +53,11 @@ elseif ($_SESSION['role']== 1){?>
             </a>
 
             <div class="dropdown-content">
-                <a href="#">Actie</a>
-                <a href="#">Komedie</a>
-                <a href="#">Drama</a>
-                <a href="#">Horror</a>
-                <a href="#">Kind</a>
+                <?php foreach ($genres as $genre): ?>
+                    <a href="index.php?page=films&genre=<?= urlencode($genre['genre_id']) ?>">
+                        <?= htmlspecialchars($genre['genre_naam']) ?>
+                    </a>
+                <?php endforeach; ?>
             </div>
 
         </li>
