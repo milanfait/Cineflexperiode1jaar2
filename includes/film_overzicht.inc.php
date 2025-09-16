@@ -21,7 +21,7 @@ if (isset($_SESSION['error'])) {
         <th>Film naam</th>
 <!--        <th>Beschrijving</th>-->
         <th>Cast</th>
-        <th>Directuer</th>
+        <th>Directeur</th>
         <th>releasedate</th>
         <th>lengte</th>
         <th>genre</th>
@@ -49,7 +49,7 @@ if (isset($_SESSION['error'])) {
             echo '<td>' . $film['titel'] . '</td>';
 //            echo '<td>' . $film['beschrijving'] . '</td>';
             echo '<td>' . $film['cast'] . '</td>';
-            echo '<td>' . $film['directuer'] . '</td>';
+            echo '<td>' . $film['directeur'] . '</td>';
             echo '<td>' . $film['releasedate'] . '</td>';
             echo '<td>' . $film['lengte'] . '</td>';
             echo '<td>' . $film['genre'] . '</td>';

@@ -29,7 +29,7 @@ include "connection/connection.php";
 
     <div class="form-group">
         <label>Directuer *</label>
-        <input type="text" name="directuer" required>
+        <input type="text" name="directeur" required>
     </div>
 
     <div class="form-group">

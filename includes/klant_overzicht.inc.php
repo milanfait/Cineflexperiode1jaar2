@@ -3,11 +3,12 @@ include "connection/connection.php";
 
 // Haal alle films op, inclusief de genre_naam
 $sql = "SELECT f.*, g.genre_naam 
-        FROM films f
-        JOIN genre g ON f.genre = g.genre_id";
+        FROM films AS f
+        JOIN genre AS g ON f.genre = g.genre_id";
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $films = $stmt->fetchAll();
+
 ?>
 
 
@@ -27,7 +28,7 @@ $films = $stmt->fetchAll();
                 <p><strong>🔞 Leeftijd:</strong> <?= htmlspecialchars($film['agerating']) ?></p>
                 <p><strong>📍 Locatie:</strong> <?= htmlspecialchars($film['locatie']) ?></p>
 
-                <a href="index.php?page=film_detail&id=<?= $film['film_id'] ?>"
+                <a href="index.php?page=film_detail&id=<?= $film['id'] ?>"
                    style="display:inline-block; padding:10px 15px; background:#007bff; color:white; border-radius:5px; text-decoration:none;">
                     Reserveer Tickets
                 </a>
