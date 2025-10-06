@@ -67,7 +67,7 @@ ul {
     position: fixed;
     width: 100%;
     overflow: visible;
-    z-index: 1;
+    z-index: 2000;
 }
 .navbar{
     height: var(--height_navbar);
@@ -99,7 +99,7 @@ ul {
     background-color: #f9f9f9;
     min-width: 160px;
     box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1;
+    z-index: 1001;
 }
 .dropdown-content a {
     color: black;
@@ -353,68 +353,151 @@ tr:hover {
     background: #388E3C;
 }
 
-/*----------- textarea groter maken -----------*/
-textarea{
-    width: 100%;
-    height: 150px;
-    resize: vertical; /* gebruiker kan zelf hoogte aanpassen */
-    padding: 10px;
-    font-size: 1rem;
-    box-sizing: border-box;
+.films-container {
+    display: flex;
+    flex-wrap: wrap;      /* springt automatisch naar nieuwe rij */
+    gap: 5px;
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.film-card {
     border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f1f1f1;
-    color: #555;
-}
-
-
-/*-------------------Categorie overzicht------------------*/
-
-.categorieButton
-{
-    padding:15px;
-    width:50%;
-    margin-left:25%;
-    border:none;
-    border-radius:10px;
-    margin-bottom:1%;
-    background-color: #116ca4;
-    color:white;
-    font-size: 20px;
-}
-
-.categorieButton:hover
-{
-    cursor:pointer;
-    background-color: rgba(0, 0, 215, 0.74);
-}
-
-.categorieEditButton
-{
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    font-size: 20px;
-    background-color: #00fff6;
-}
-
-.categorieEditButton:hover
-{
+    border-radius: 10px;
+    width: 300px;
+    padding: 15px;
+    background-color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
     cursor: pointer;
-    background-color: rgb(4, 183, 178);
+    overflow: hidden;
+    text-align: center;
 }
 
-.categorieDeleteButton
-{
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    font-size: 20px;
-    background-color: #ff004d;
+.film-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    display: block;
 }
 
-.categorieDeleteButton:hover
-{
-    cursor: pointer;
-    background-color:darkred;
+
+.film-card:hover {
+    transform: scale(1.05) translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.film-poster {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    display: block;
+}
+
+.film-detail-card {
+    position: relative;
+    width: 100vw;
+    height: 93vh;
+    margin: 0;
+    border-radius: 0;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    background-color: #000;
+    z-index: 1;
+}
+
+.film-detail-poster {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    z-index: 1;
+}
+
+
+.film-detail-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);
+    z-index: 2;
+}
+
+.film-detail-content {
+    position: relative;
+    z-index: 3;
+    padding: 40px;
+    max-width: 50%;
+    color: #fff;
+}
+
+.film-detail-content h1 {
+    font-size: 3rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.film-detail-content p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+    line-height: 1.5;
+}
+
+.film-detail-buttons {
+    margin-top: 20px;
+}
+
+.film-detail-buttons a {
+    display: inline-block;
+    padding: 12px 20px;
+    margin-right: 10px;
+    background: #ffc400; /* Pathé geel */
+    color: #000;
+    font-weight: 600;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.film-detail-buttons a:hover {
+    background: #e0ae00;
+}
+
+@media (max-width: 768px) {
+    .film-detail-card {
+        height: auto;
+    }
+
+    .film-detail-content {
+        max-width: 100%;
+        padding: 20px;
+    }
+
+    .film-detail-content h1 {
+        font-size: 2rem;
+    }
+}
+
+
+.film-detail-overlay p { margin: 5px 0; }
+
+.btn-reserveer {
+    display: inline-block;
+    padding: 10px 15px;
+    background: #007bff;
+    color: white;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+
+.btn-reserveer:hover {
+    background: #0056b3;
 }
