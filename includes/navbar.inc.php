@@ -12,32 +12,32 @@ $genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 <?php if(!isset($_SESSION['role'])){?>
 
-<ul class="navbar" id="navbar">
-    <li>
-        <a href="index.php?page=home">Home</a>
-    </li>
+    <ul class="navbar" id="navbar">
+        <li>
+            <a href="index.php?page=home">Home</a>
+        </li>
 
-    <li class="dropdown">
+        <li class="dropdown">
 
-        <a href="javascript:void(0)" class="dropbtn">
-            Films
-        </a>
+            <a href="index.php?page=films" class="dropbtn">
+                Films
+            </a>
 
-        <div class="dropdown-content">
-            <a href="#">Actie</a>
-            <a href="#">Komedie</a>
-            <a href="#">Drama</a>
-            <a href="#">Horror</a>
-            <a href="#">Kind</a>
-        </div>
-    </li>
+            <div class="dropdown-content">
+                <?php foreach ($genres as $genre): ?>
+                    <a href="index.php?page=films&genre=<?= urlencode($genre['genre_id']) ?>">
+                        <?= htmlspecialchars($genre['genre_naam']) ?>
+                    </a>
+                <?php endforeach; ?>
+            </div>
+        </li>
 
-    <li class="right dropdown">
-        <a href="index.php?page=login" class="dropbtn">
-            <i class="fa fa-user"></i>
-        </a>
-    </li>
-</ul>
+        <li class="right dropdown">
+            <a href="index.php?page=login" class="dropbtn">
+                <i class="fa fa-user"></i>
+            </a>
+        </li>
+    </ul>
 
 <?php }
 elseif ($_SESSION['role']== 1){?>
@@ -48,10 +48,9 @@ elseif ($_SESSION['role']== 1){?>
 
         <li class="dropdown">
 
-            <a href="javascript:void(0)" class="dropbtn">
+            <a href="index.php?page=films" class="dropbtn">
                 Films
             </a>
-
             <div class="dropdown-content">
                 <?php foreach ($genres as $genre): ?>
                     <a href="index.php?page=films&genre=<?= urlencode($genre['genre_id']) ?>">
@@ -139,11 +138,6 @@ elseif ($_SESSION['role']== 4){?>
             <a href="index.php?page=admin_overzicht">Manager beheer</a>
         </li>
 
-        <li>
-            <a href="index.php?page=genre_overzicht">Genre beheer</a>
-        </li>
-
-
         <li class="right dropdown">
             <a href="php/uitlog.php" class="dropbtn">
                 Uitloggen
@@ -152,4 +146,6 @@ elseif ($_SESSION['role']== 4){?>
     </ul>
 
 <?php } ?>
+
+
 
