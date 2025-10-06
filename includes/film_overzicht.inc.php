@@ -2,7 +2,9 @@
 
 include "connection/connection.php";
 
-$sql='SELECT * FROM films';
+$sql='SELECT * 
+        FROM films AS F
+        INNER JOIN genre AS G ON F.genre = G.genre_id';
 $stmt=$pdo->prepare($sql);
 $stmt->execute();
 $films = $stmt->fetchAll();
@@ -52,7 +54,7 @@ if (isset($_SESSION['error'])) {
             echo '<td>' . $film['directeur'] . '</td>';
             echo '<td>' . $film['releasedate'] . '</td>';
             echo '<td>' . $film['lengte'] . '</td>';
-            echo '<td>' . $film['genre'] . '</td>';
+            echo '<td>' . $film['genre_naam'] . '</td>';
             echo '<td>' . $film['locatie'] . '</td>';
             echo '<td>
                 <a href="index.php?page=film_beheren&id=' . $film['id'] . '">
