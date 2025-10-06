@@ -19,7 +19,7 @@ if (isset($_SESSION['error'])) {
 
 <?php foreach($genres as $genre) {?>
     <div>
-        <button class="categorieButton" onclick="location.href='index.php?page=homepage'">
+        <button class="categorieButton">
             <?=$genre['genre_naam']?>
         </button>
         <button class="categorieEditButton" onclick="location.href='index.php?page=genre_bewerken&genreid=<?=$genre['genre_id']?>'">
