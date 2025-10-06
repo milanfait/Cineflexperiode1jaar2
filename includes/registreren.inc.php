@@ -8,32 +8,32 @@ unset($_SESSION['error']);
         <h1>Register</h1>
         <!-- Personal info -->
         <div class="form-group">
-            <label>First name *</label>
+            <label> Voornaam *</label>
             <input type="text" id="floatingFirstname" name="voornaam" required>
         </div>
 
         <div class="form-group">
-            <label>Infix</label>
+            <label>Tussenvoegsel</label>
             <input type="text"  id="floatingInfix" name="tussenvoegsel">
         </div>
 
         <div class="form-group">
-            <label>Last name *</label>
+            <label>Achtername *</label>
             <input type="text"  name="achternaam" id="floatingLastname"  required>
         </div>
 
         <div class="form-group">
-            <label>Birthday *</label>
+            <label>Geboortedatum *</label>
             <input type="date"  name="geboortedatum" id="floatingBirthdate" required>
         </div>
 
         <div class="form-group">
-            <label>Gender *</label>
+            <label>Geslacht *</label>
             <input type="text"  name="geslacht" id="floatingGender" required>
         </div>
 
         <div class="form-group">
-            <label>Phone number *</label>
+            <label>Telefoonnummer *</label>
             <input type="number"  name="telefoonnummer" id="floatingPhonenumber"  required>
         </div>
 
@@ -63,17 +63,17 @@ unset($_SESSION['error']);
 
         <div class="form-group">
 
-            <label>Confirm password *</label>
+            <label>Bevesteging wachtwoord *</label>
             <input type="password"  id="wachtwoord2" name="wachtwoord2" required>
         </div>
 
         <div class="form-group">
-            <label>Username *</label>
+            <label>Gebruikersnaam *</label>
             <input type="text"  name="gebruikersnaam" id="floatingUsername" required>
 
         </div>
 
-        <button type="submit" class="aanmelden_login">Submit</button>
+        <button type="submit" class="aanmelden_login">Registeren</button>
 
         <div>
             <a href="index.php?page=login">Already a member? Login here</a>

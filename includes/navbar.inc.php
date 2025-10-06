@@ -139,6 +139,11 @@ elseif ($_SESSION['role']== 4){?>
             <a href="index.php?page=admin_overzicht">Manager beheer</a>
         </li>
 
+        <li>
+            <a href="index.php?page=genre_overzicht">Genre beheer</a>
+        </li>
+
+
         <li class="right dropdown">
             <a href="php/uitlog.php" class="dropbtn">
                 Uitloggen
