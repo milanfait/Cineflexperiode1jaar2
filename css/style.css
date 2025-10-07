@@ -567,3 +567,11 @@ textarea{
 .btn-reserveer:hover {
     background: #0056b3;
 }
+
+.navbar .divider {
+    height: 1px;
+    background-color: #ccc;
+    margin: 5px 0;
+    list-style: none;
+    pointer-events: none; /* not clickable */
+}

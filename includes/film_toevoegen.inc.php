@@ -2,6 +2,12 @@
 
 include "connection/connection.php";
 
+$sql='SELECT * FROM genre';
+$stmt = $pdo->prepare($sql);
+$stmt->execute();
+
+$genres = $stmt->fetchAll();
+
 ?>
 <h1>Film Toevoegen</h1>
 
@@ -41,10 +47,15 @@ include "connection/connection.php";
         <label>Lengte *</label>
         <input type="text" name="lengte" required>
     </div>
-
     <div class="form-group">
-        <label>Genre *</label>
-        <input type="text" name="genre" required>
+        <label>genre *</label>
+        <select name="genreid" required>
+            <option value="">-- Kies een genre --</option>
+            <?php foreach ($genres as $genre) { ?>
+                <option value="<?php echo $genre['id']; ?>"
+                </option>
+            <?php } ?>
+        </select>
     </div>
 
     <div class="form-group">

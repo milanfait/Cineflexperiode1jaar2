@@ -34,10 +34,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     header('Location: ../index.php?page=klant_overzicht');
                     break;
                 case 2:
-                    header('Location: ../index.php?page=medewerker_overzicht');
+                    header('Location: ../index.php?page=reserveren');
                     break;
                 case 3:
-                    header('Location: ../index.php?page=manager_overzicht');
+                    header('Location: ../index.php?page=managementdata');
                     break;
                 case 4:
                     header('Location: ../index.php?page=film_overzicht');
