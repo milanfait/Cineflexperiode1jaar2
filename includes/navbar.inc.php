@@ -8,9 +8,9 @@ $sql = "SELECT DISTINCT g.genre_id, g.genre_naam
 $stmt = $pdo->prepare($sql);
 $stmt->execute();
 $genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
 ?>
-<?php if(!isset($_SESSION['role'])){?>
+
+<?php if(!isset($_SESSION['role'])){ ?>
 
     <ul class="navbar" id="navbar">
         <li>
@@ -18,11 +18,7 @@ $genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </li>
 
         <li class="dropdown">
-
-            <a href="index.php?page=films" class="dropbtn">
-                Films
-            </a>
-
+            <a href="index.php?page=films" class="dropbtn">Films</a>
             <div class="dropdown-content">
                 <?php foreach ($genres as $genre): ?>
                     <a href="index.php?page=films&genre=<?= urlencode($genre['genre_id']) ?>">
@@ -39,18 +35,15 @@ $genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
         </li>
     </ul>
 
-<?php }
-elseif ($_SESSION['role']== 1){?>
+<?php } elseif ($_SESSION['role']== 1){ ?>
+
     <ul class="navbar" id="navbar">
         <li>
             <a href="index.php?page=home">Home</a>
         </li>
 
         <li class="dropdown">
-
-            <a href="index.php?page=films" class="dropbtn">
-                Films
-            </a>
+            <a href="index.php?page=films" class="dropbtn">Films</a>
             <div class="dropdown-content">
                 <?php foreach ($genres as $genre): ?>
                     <a href="index.php?page=films&genre=<?= urlencode($genre['genre_id']) ?>">
@@ -58,76 +51,50 @@ elseif ($_SESSION['role']== 1){?>
                     </a>
                 <?php endforeach; ?>
             </div>
-
         </li>
+
         <li class="right dropdown">
-            <a href="php/uitlog.php" class="dropbtn">
-                Uitloggen
-            </a>
+            <a href="php/uitlog.php" class="dropbtn">Uitloggen</a>
         </li>
     </ul>
-<?php }
-elseif ($_SESSION['role']== 2){?>
+
+<?php } elseif ($_SESSION['role']== 2){ ?>
 
     <ul class="navbar" id="navbar">
         <li>
-            <a href="index.php?page=home">Home</a>
+            <a href="index.php?page=reserveren">Reserveren (balie)</a>
+            <a href="index.php?page=voorstelling_toevoegen">Voorstellingen beheren</a>
         </li>
 
-        <li class="dropdown">
-
-            <a href="javascript:void(0)" class="dropbtn">
-                Films
-            </a>
-
-            <div class="dropdown-content">
-                <a href="#">Actie</a>
-                <a href="#">Komedie</a>
-                <a href="#">Drama</a>
-                <a href="#">Horror</a>
-                <a href="#">Kind</a>
-            </div>
-
-        </li>
         <li class="right dropdown">
-            <a href="php/uitlog.php" class="dropbtn">
-                Uitloggen
-            </a>
+            <a href="php/uitlog.php" class="dropbtn">Uitloggen</a>
         </li>
     </ul>
 
-<?php }
-elseif ($_SESSION['role']== 3){?>
+<?php } elseif ($_SESSION['role']== 3){ ?>
 
     <ul class="navbar" id="navbar">
         <li>
-            <a href="index.php?page=home">Home</a>
+            <a href="index.php?page=managementdata">Data</a>
         </li>
+
+        <li class="right dropdown">
+            <a href="php/uitlog.php" class="dropbtn">Uitloggen</a>
+        </li>
+
+        <!-- Divider before medewerker section -->
+        <li class="divider"></li>
 
         <li class="dropdown">
-
-            <a href="javascript:void(0)" class="dropbtn">
-                Films
-            </a>
-
+            <a href="javascript:void(0)" class="dropbtn">medewerker</a>
             <div class="dropdown-content">
-                <a href="#">Actie</a>
-                <a href="#">Komedie</a>
-                <a href="#">Drama</a>
-                <a href="#">Horror</a>
-                <a href="#">Kind</a>
+                <a href="index.php?page=reserveren">reserveren (balie)</a>
+                <a href="index.php?page=voorstelling_toevoegen">voorstellingen beheren</a>
             </div>
-
-        </li>
-        <li class="right dropdown">
-            <a href="php/uitlog.php" class="dropbtn">
-                Uitloggen
-            </a>
         </li>
     </ul>
 
-<?php }
-elseif ($_SESSION['role']== 4){?>
+<?php } elseif ($_SESSION['role']== 4){ ?>
 
     <ul class="navbar" id="navbar">
         <li>
@@ -143,13 +110,29 @@ elseif ($_SESSION['role']== 4){?>
         </li>
 
         <li class="right dropdown">
-            <a href="php/uitlog.php" class="dropbtn">
-                Uitloggen
-            </a>
+            <a href="php/uitlog.php" class="dropbtn">Uitloggen</a>
+        </li>
+
+        <!-- Divider before medewerker section -->
+        <li class="divider"></li>
+
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">medewerker</a>
+            <div class="dropdown-content">
+                <a href="index.php?page=reserveren">reserveren (balie)</a>
+                <a href="index.php?page=voorstelling_toevoegen">voorstellingen beheren</a>
+            </div>
+        </li>
+
+        <!-- Divider before manager section -->
+        <li class="divider"></li>
+
+        <li class="dropdown">
+            <a href="javascript:void(0)" class="dropbtn">manager</a>
+            <div class="dropdown-content">
+                <a href="index.php?page=managementdata">Data</a>
+            </div>
         </li>
     </ul>
 
 <?php } ?>
-
-
-
