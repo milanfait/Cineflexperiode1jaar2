@@ -2,7 +2,7 @@
 include "connection/connection.php";
 
 
-$sql='SELECT * FROM genre';
+$sql='SELECT * FROM genre ORDER BY genre_naam ASC';
 $stmt=$pdo->prepare($sql);
 $stmt->execute();
 $genres = $stmt->fetchAll();
