@@ -133,3 +133,4 @@ if (isset($_POST['add_show'])) {
         color: white;
     }
 </style>
+"

@@ -575,3 +575,112 @@ textarea{
     list-style: none;
     pointer-events: none; /* not clickable */
 }
+
+/* === Betalen Pagina Styles === */
+.betalen-container {
+    text-align: center;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    margin: 120px auto;
+}
+
+.betalen-container h1 {
+    color: #333;
+}
+
+.betalen-container p {
+    font-size: 18px;
+    color: #555;
+}
+
+.betalen-button {
+    background-color: #4CAF50;
+    color: white;
+    padding: 12px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.betalen-button:hover {
+    background-color: #45a049;
+}
+
+/* === Voorstelling Toevoegen Styles === */
+.voorstelling-container {
+    background: #222;
+    color: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    max-width: 550px;
+    margin: 80px auto;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.voorstelling-container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.voorstelling-container form {
+    display: flex;
+    flex-direction: column;
+}
+
+.voorstelling-container input,
+.voorstelling-container select,
+.voorstelling-container button {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border: none;
+    border-radius: 5px;
+}
+
+.voorstelling-container button {
+    background: #00cc00;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.voorstelling-container button:hover {
+    background: #009900;
+}
+
+.alert {
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.alert-success {
+    background: #00cc00;
+    color: white;
+}
+
+.alert-danger {
+    background: #cc0000;
+    color: white;
+}
+
+.zaal {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 10px;
+    background: #111;
+    border-radius: 10px;
+    max-width: 100%;
+    max-height: calc(100vh - 200px); /* vak vult bijna het scherm, minus wat ruimte voor formulier en padding */
+    overflow-x: auto;
+    overflow-y: auto;
+}

@@ -2,8 +2,8 @@
 $servername = "localhost"; // or your DB host
 $username = "root";        // your DB username
 $password = "";            // your DB password
-$dbname = "cineflex";  // your database name
-
+$dbname = "cineflexdb";  // your database name
+    
 try {
     // Create a new PDO connection
     $pdo = new PDO("mysql:host=$servername;dbname=$dbname", $username, $password);
