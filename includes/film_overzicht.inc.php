@@ -4,7 +4,8 @@ include "connection/connection.php";
 
 $sql='SELECT * 
         FROM films AS F
-        INNER JOIN genre AS G ON F.genre = G.genre_id';
+        INNER JOIN genre AS G ON F.genre = G.genre_id 
+        ORDER BY F.titel ASC';
 $stmt=$pdo->prepare($sql);
 $stmt->execute();
 $films = $stmt->fetchAll();

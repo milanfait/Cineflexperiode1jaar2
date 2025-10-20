@@ -2,9 +2,9 @@
 
 include "connection/connection.php";
 
-$sql='SELECT * FROM genre';
+$sql = 'SELECT * FROM genre';
 $stmt = $pdo->prepare($sql);
-$stmt->execute();
+$stmt -> execute();
 
 $genres = $stmt->fetchAll();
 
@@ -47,16 +47,19 @@ $genres = $stmt->fetchAll();
         <label>Lengte *</label>
         <input type="text" name="lengte" required>
     </div>
+
     <div class="form-group">
-        <label>genre *</label>
-        <select name="genreid" required>
-            <option value="">-- Kies een genre --</option>
+        <label>Genre *</label>
+        <select name="genre" required>
+            <option value="" selected>-- Kies een genre --</option>
             <?php foreach ($genres as $genre) { ?>
-                <option value="<?php echo $genre['id']; ?>"
+                <option value="<?= $genre['genre_id'] ?>">
+                    <?= htmlspecialchars($genre['genre_naam']) ?>
                 </option>
             <?php } ?>
         </select>
     </div>
+
 
     <div class="form-group">
         <label>Locatie *</label>
