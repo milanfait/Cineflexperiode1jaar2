@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user && password_verify($wachtwoord, $user['wachtwoord'])) {
 
             // Inloggen succesvol
-            $_SESSION['user_id'] = $user['id'];
+            $_SESSION['user_id'] = $user['user_id'];
             $_SESSION['user_email'] = $user['email'];
 
             $_SESSION['user_role'] = $user['roleid'];
