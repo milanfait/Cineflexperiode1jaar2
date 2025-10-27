@@ -130,7 +130,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
             $klant_naam = '';
             $klant_email = '';
 
-            header('Location: ../index.php?page=betalen');
+            header('Location: ../index.php?page=betalen_medewerker');
             exit;
         } catch (Exception $e) {
             $pdo->rollBack();

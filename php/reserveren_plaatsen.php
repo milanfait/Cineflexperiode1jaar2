@@ -2,11 +2,7 @@
 session_start();
 include "../connection/connection.php";
 
-// ✅ Check login
-$userid = $_SESSION['user_id'] ?? null;
-if (!$userid) {
-    die("❌ Je moet ingelogd zijn om te reserveren.");
-}
+
 
 // ✅ Check formulier
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['reserveren'])) {
@@ -32,16 +28,15 @@ if (!$stmt->fetch()) die("❌ Ongeldige voorstelling-ID.");
 
 // ✅ Opslaan in database
 try {
-    $sql = "INSERT INTO reserveren (film_id, info_id, user_id)
-            VALUES (:film_id, :info_id, :user_id)";
+    $sql = "INSERT INTO reserveren (film_id, info_id)
+            VALUES (:film_id, :info_id)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':film_id' => $film_id,
         ':info_id' => $info_id,
-        ':user_id' => $userid
     ]);
 
-    header("Location: ../index.php?page=home");
+    header("Location: ../index.php?page=betalen");
     exit;
 } catch (PDOException $e) {
     die("💥 Databasefout: " . $e->getMessage());

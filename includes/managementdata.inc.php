@@ -3,15 +3,13 @@ if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
 
-$allowed_roles = ['3','4']; // use strings if session stores strings
-
+$allowed_roles = ['3','4'];
 if (!isset($_SESSION['role']) || !in_array($_SESSION['role'], $allowed_roles)) {
     echo "<p>Geen toegang</p>";
     exit;
 }
 
-
-
+// --- Fetching zaal data ---
 $voorstellingBezetting = $pdo->query("
     SELECT 
         s.voorstelling_id,
@@ -24,7 +22,6 @@ $voorstellingBezetting = $pdo->query("
     GROUP BY s.voorstelling_id
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-// Berekenen gemiddelde per zaal
 $bezettingPerZaal = [];
 $zaalData = [];
 foreach($voorstellingBezetting as $row){
@@ -38,7 +35,6 @@ foreach($voorstellingBezetting as $row){
     $zaalData[$zaal]['totaal_stoelen'] += $row['totaal_stoelen'];
 }
 
-// Gemiddelde berekenen
 foreach($zaalData as $zaal => $data){
     $bezettingPerZaal[] = [
         'zaalnummer' => $zaal,
@@ -48,8 +44,7 @@ foreach($zaalData as $zaal => $data){
     ];
 }
 
-// --- Gemiddelde bezettingsgraad per film ---
-// Berekenen per voorstelling
+// --- Fetching film data ---
 $voorstellingFilm = $pdo->query("
     SELECT 
         s.voorstelling_id,
@@ -63,7 +58,6 @@ $voorstellingFilm = $pdo->query("
     GROUP BY s.voorstelling_id
 ")->fetchAll(PDO::FETCH_ASSOC);
 
-// Gemiddelde per film berekenen
 $bezettingPerFilm = [];
 $filmData = [];
 foreach($voorstellingFilm as $row){
@@ -90,37 +84,45 @@ foreach($filmData as $titel => $data){
 <h1>📊 Managementdata</h1>
 
 <h2>Gemiddelde bezettingsgraad per zaal</h2>
-<table border="1" cellpadding="5">
+<table class="beheer-table">
     <tr>
         <th>Zaalnummer</th>
         <th>Verkochte kaartjes</th>
         <th>Totaal stoelen</th>
         <th>Bezettingsgraad (%)</th>
     </tr>
-    <?php foreach($bezettingPerZaal as $r): ?>
-        <tr>
-            <td><?= htmlspecialchars($r['zaalnummer']) ?></td>
-            <td><?= intval($r['verkochte_kaartjes']) ?></td>
-            <td><?= intval($r['totaal_stoelen']) ?></td>
-            <td><?= number_format($r['bezettingsgraad'], 2) ?></td>
-        </tr>
-    <?php endforeach; ?>
+    <?php if(empty($bezettingPerZaal)): ?>
+        <tr><td colspan="4">Geen data beschikbaar.</td></tr>
+    <?php else: ?>
+        <?php foreach($bezettingPerZaal as $r): ?>
+            <tr>
+                <td><?= htmlspecialchars($r['zaalnummer']) ?></td>
+                <td><?= intval($r['verkochte_kaartjes']) ?></td>
+                <td><?= intval($r['totaal_stoelen']) ?></td>
+                <td><?= number_format($r['bezettingsgraad'], 2) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    <?php endif; ?>
 </table>
 
 <h2>Gemiddelde bezettingsgraad per film</h2>
-<table border="1" cellpadding="5">
+<table class="beheer-table">
     <tr>
         <th>Film</th>
         <th>Verkochte kaartjes</th>
         <th>Totaal stoelen</th>
         <th>Bezettingsgraad (%)</th>
     </tr>
-    <?php foreach($bezettingPerFilm as $r): ?>
-        <tr>
-            <td><?= htmlspecialchars($r['titel']) ?></td>
-            <td><?= intval($r['verkochte_kaartjes']) ?></td>
-            <td><?= intval($r['totaal_stoelen']) ?></td>
-            <td><?= number_format($r['bezettingsgraad'], 2) ?></td>
-        </tr>
-    <?php endforeach; ?>
+    <?php if(empty($bezettingPerFilm)): ?>
+        <tr><td colspan="4">Geen data beschikbaar.</td></tr>
+    <?php else: ?>
+        <?php foreach($bezettingPerFilm as $r): ?>
+            <tr>
+                <td><?= htmlspecialchars($r['titel']) ?></td>
+                <td><?= intval($r['verkochte_kaartjes']) ?></td>
+                <td><?= intval($r['totaal_stoelen']) ?></td>
+                <td><?= number_format($r['bezettingsgraad'], 2) ?></td>
+            </tr>
+        <?php endforeach; ?>
+    <?php endif; ?>
 </table>

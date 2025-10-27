@@ -1,26 +1,97 @@
+/* ------------------- Root / Theme Colors ------------------- */
 :root {
     --height_navbar: 58px;
     --color_alert: #f44336;
+    --color_primary: #e53935; /* red theme */
+    --color_bg_dark1: #0a0a0a;
+    --color_bg_dark2: #2e2e2e;
+    --color_card_bg: #1c1c1c;
+    --color_card_shadow: rgba(0, 0, 0, 0.6);
 }
 
+/* ------------------- Global ------------------- */
 body {
-    background: gainsboro;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, var(--color_bg_dark1), var(--color_bg_dark2));
+    color: #fff;
+    margin: 0;
+    min-height: 100vh;
+}
+
+body > *:not(.navbar) {
+    padding-top: var(--height_navbar);
+}
+
+section {
+    margin: 40px 0;
+    padding: 0 20px;
+}
+
+h1, h2 {
+    margin-left: 10px;
+}
+
+/* ------------------- Navbar ------------------- */
+.navbar {
+    list-style: none;
     margin: 0;
     padding: 0;
-    min-height: 100vh;
-
-    font-size: 1em;
-    font-family: Arial, 'sans-serif', Verdana;
+    background-color: #000;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    height: var(--height_navbar);
 }
 
-/*------------------------------- Alerts -----------------------*/
-.container{
-    padding: 10px 20px;
-    padding-top: var(--height_navbar);
+.navbar li { margin: 0; }
+.navbar .right { margin-left: auto; }
 
+.navbar li a, .dropbtn {
+    display: block;
+    color: #fff;
+    text-align: center;
+    padding: 14px 20px;
+    text-decoration: none;
+    transition: 0.3s;
 }
-.alert
-{
+
+.navbar li a:hover, .dropdown:hover .dropbtn {
+    background-color: var(--color_alert);
+    color: #fff;
+}
+
+.navbar li.dropdown { position: relative; }
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: var(--color_card_bg);
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.5);
+    z-index: 1001;
+    border-radius: 8px;
+}
+
+.dropdown-content a {
+    color: #fff;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    text-align: left;
+    transition: 0.3s;
+}
+
+.dropdown-content a:hover { background-color: #333; }
+.dropdown:hover .dropdown-content { display: block; }
+
+/* ------------------- Alerts ------------------- */
+.alert {
     padding: 1.25em;
     background-color: var(--color_alert);
     color: white;
@@ -29,16 +100,12 @@ body {
     margin-bottom: 0.063em;
     text-align: center;
     margin-top: var(--height_navbar);
+    border-radius: 5px;
 }
 
-/*.alert.danger{*/
-/*    background-color: var(--color_alert);*/
-/*}*/
-.alert.succes {
-    background-color: #04AA6D;}
+.alert.success { background-color: var(--color_primary); }
 
-.closebtn
-{
+.closebtn {
     margin-left: 0.938em;
     color: black;
     font-weight: bold;
@@ -49,719 +116,240 @@ body {
     transition: 0.3s;
 }
 
-.closebtn:hover
-{
-    color: gray;
-}
+.closebtn:hover { color: gray; }
 
-/*------------------------------- MENU -----------------------*/
-
-ul {
-    list-style-type: none;
-    margin: 0;
-    padding: 0;
-    /*overflow: hidden;*/
-    background-color: black;
-    top: 0;
-    left:0;
-    position: fixed;
-    width: 100%;
-    overflow: visible;
-    z-index: 2000;
-}
-.navbar{
-    height: var(--height_navbar);
-}
-.navbar li {
-    float: left;
-    margin: 5px;
-}
-.navbar .right{
-    float: right;
-}
-.navbar a, .dropbtn {
-    display: inline-block;
-    color: white;
+/* ------------------- Cards / Containers ------------------- */
+.card, .betalen-container, .betaling-voltooid-container, .voorstelling-container, form, .film-card, .zaal {
+    background: var(--color_card_bg);
+    padding: 40px 60px;
+    border-radius: 20px;
+    box-shadow: 0 0 25px var(--color_card_shadow);
     text-align: center;
-    padding: 14px 16px;
-    text-decoration: none;
-}
-.navbar li a:hover, .dropdown:hover .dropbtn {
-    background-color: var(--color_alert);
-}
-.navbar li.dropdown {
-    display: inline-block;
-}
-.dropdown-content {
-
-    display: none;
-    position: absolute;
-    background-color: #f9f9f9;
-    min-width: 160px;
-    box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
-    z-index: 1001;
-}
-.dropdown-content a {
-    color: black;
-    padding: 12px 16px;
-    text-decoration: none;
-    display: block;
-    text-align: left;
-}
-.dropdown-content a:hover {background-color: #f1f1f1;}
-.dropdown:hover .dropdown-content {
-    display: block;
+    animation: fadeIn 0.7s ease-in-out;
+    color: #fff;
 }
 
-.btn {
-    background-color: black;
-    border: none;
-    color: white;
-    padding: 12px 16px;
+/* ------------------- Typography ------------------- */
+h1, h2, .betalen-title, .betaling-voltooid-title {
+    color: var(--color_primary);
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+p, .betalen-text, .betaling-voltooid-text {
     font-size: 16px;
+    opacity: 0.8;
+    color: #ccc;
+}
+
+/* ------------------- Buttons ------------------- */
+button, .btn, .btn-cineflex, .categorieButton, .categorieEditButton, .categorieDeleteButton, .aanmelden_login, .betalen-button {
     cursor: pointer;
-}
-/*------------------------------- Home afbeeldingen -----------------------*/
-
-* {box-sizing: border-box;}
-body {font-family: Verdana, sans-serif;}
-.mySlides {display: none;}
-img {vertical-align: middle;}
-
-/* Slideshow container */
-.slideshow-container {
-    max-width: 1000px;
-    position: relative;
-    margin: auto;
-    /*overflow-x: hidden;*/
-}
-
-/* Caption text */
-.text {
-    color: #f2f2f2;
-    font-size: 15px;
-    padding: 8px 12px;
-    position: absolute;
-    bottom: 8px;
-    width: 100%;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    border: none;
+    font-weight: 600;
     text-align: center;
+    display: inline-block;
 }
 
-/* Number text (1/3 etc) */
-.numbertext {
-    color: #f2f2f2;
-    font-size: 12px;
-    padding: 8px 12px;
+.btn-primary, .btn-cineflex, .betalen-button, .aanmelden_login {
+    background: linear-gradient(135deg, var(--color_primary), #ff6b6b);
+    color: white;
+    padding: 12px 25px;
+    font-size: 1em;
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.25);
+}
+
+.btn-primary:hover, .btn-cineflex:hover, .betalen-button:hover, .aanmelden_login:hover {
+    background: linear-gradient(135deg, #ff3b3b, #ff5b5b);
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(255,0,0,0.35);
+}
+
+/* Category buttons */
+.categorieButton { padding: 15px; width: 50%; margin-left: 25%; margin-bottom: 1%; background-color: #b71c1c; color: white; font-size: 20px; }
+.categorieButton:hover { background-color: rgba(215, 0, 0, 0.74); }
+.categorieEditButton { padding: 15px; font-size: 20px; background-color: #ff5252; color: black; }
+.categorieEditButton:hover { background-color: #ff1744; }
+.categorieDeleteButton { padding: 15px; font-size: 20px; background-color: #d50000; color: white; }
+.categorieDeleteButton:hover { background-color: darkred; }
+
+/* Buttons inside forms */
+.aanmelden_login { background-color: black; color: white; padding: 10px; width: 100%; }
+.aanmelden_login:hover { background-color: #333; }
+
+/* Reserveer button */
+.btn-reserveer {
+    display: block;
+    width: 200px;
+    margin: 20px auto;
+    padding: 12px 20px;
+    background-color: var(--color_primary);
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-align: center;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+.btn-reserveer:hover { background-color: #b71c1c; transform: scale(1.05); }
+
+/* ------------------- Forms ------------------- */
+form { width: 100%; max-width: 500px; display: flex; flex-direction: column; padding: 40px 60px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); background: var(--color_card_bg); }
+input, select, textarea { width: 100%; padding: 10px; margin-bottom: 12px; border-radius: 8px; border: 1px solid #ccc; background-color: #f1f1f1; color: #555; box-sizing: border-box; }
+
+/* ------------------- Tables ------------------- */
+table { width: 80%; margin: 20px auto; border-collapse: collapse; background: var(--color_card_bg); border-radius: 8px; overflow: hidden; }
+th, td { cursor: pointer; text-align: center; padding: 12px; border-bottom: 1px solid #ddd; }
+th { background: #000; color: white; text-transform: uppercase; }
+tr:hover { background: #2e2e2e; }
+
+/* ------------------- Home Page / Slideshow & Film Cards ------------------- */
+.slideshow-container {
+    position: relative;
+    max-width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+.slideshow-container img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+.caption {
     position: absolute;
-    top: 0;
+    bottom: 20px;
+    left: 30px;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 20px;
+    border-radius: 6px;
 }
-
-/* The dots/bullets/indicators */
+.punt {
+    text-align: center;
+    margin-top: 10px;
+}
 .dot {
-    height: 15px;
-    width: 15px;
-    margin: 0 2px;
+    height: 12px;
+    width: 12px;
+    margin: 0 5px;
     background-color: #bbb;
     border-radius: 50%;
     display: inline-block;
-    transition: background-color 0.6s ease;
 }
+.active { background-color: #fff; }
 
-.active {
-    background-color: #717171;
-}
+.movie-section h2 { margin-bottom: 10px; }
 
-/* Fading animation */
-.fade {
-    animation-name: fade;
-    animation-duration: 1.5s;
-}
-
-@keyframes fade {
-    from {opacity: .4}
-    to {opacity: 1}
-}
-
-/* On smaller screens, decrease text size */
-@media only screen and (max-width: 300px) {
-    .text {font-size: 11px}
-}
-
-img{
-    /*width:100vw;*/
-    width: 100%;
-}
-.punt{
-    text-align: center;
-}
-
-/*------------------------------- Log in -----------------------*/
-h1{
-    margin: 20px;
-}
-
-form {
-    background: white;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    width: 100%;
-    max-width: 500px;
-}
-
-form.registreren {
-    margin: 0 auto;
-}
-
-fieldset {
-    border: 1px solid #ccc;
-    /*padding: 16px 0;*/
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-radius: 8px;
-}
-
-fieldset > legend {
-    font-weight: 800;
-    font-size: 1.2em;
-    color: var(--color_alert);
-}
-
-.form-group {
-    margin-bottom: 20px;
-}
-
-label {
-    margin: 15px;
-    display: block;
-    margin-bottom: 6px;
-    color: #333;
-    font-weight: 600;
-}
-
-input[type="number"],
-input[type="date"],
-input[type="text"],
-input[type="email"],
-input[type="password"],
-input[type="nummer"],
-select,
-textarea {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f1f1f1;
-    color: #555;
-    box-sizing: border-box;
-}
-
-.aanmelden_login {
-    background-color: black;
-    color: white;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s ease;
-
-    width: 100%;
-    padding: 10px;
-    /*margin: 15px 0 15px 0;*/
-
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    box-sizing: border-box;
-}
-
-/*-------------------Wachtwoord ogen------------------*/
-
-#password {
+.scroll-row {
     display: flex;
-    flex-direction: row;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 15px;
+    padding-bottom: 15px;
 }
-
-#password > div:first-child {
-    flex-grow: 1;
-}
-
-#password-toggle {
-    cursor: pointer;
-    display: flex;
-    align-items: flex-end;
-    padding-left: 8px;
-}
-
-#password-toggle > img {
-    border: 0;
-    width: 32px;
-}
-
-#password-toggle:not(.readable) > img.eye-closed {
-    display: none;
-}
-
-#password-toggle.readable > img.eye-open {
-    display: none;
-}
-
-/*------------------- Tabke ------------------*/
-
-table {
-    width: 80%;
-    margin: 20px auto;
-    border-collapse: collapse;
-    background: white;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    border-radius: 5px;
-    overflow: hidden;
-}
-
-th, td {
-    cursor: pointer;
-
-    text-align: center;
-    padding: 12px;
-    border-bottom: 1px solid #ddd;
-}
-
-th {
-    background: black;
-    color: white;
-    text-transform: uppercase;
-}
-
-tr:hover {
-    background: #f1f1f1;
-}
-
-.button {
-    position: fixed; /* Zorgt ervoor dat de knop vast staat */
-    bottom: 20px; /* Afstand vanaf de onderkant */
-    right: 20px; /* Afstand vanaf de rechterkant */
-    background-color: black; /* Blauw als standaardkleur */
-    color: white; /* Witte tekst */
-    padding: 15px 20px; /* Ruimte binnen de knop */
-    border: none;
-    text-decoration: none; /* Geen rand */
-    border-radius: 5px; /* Afgeronde hoeken */
-    font-size: 16px; /* Tekstgrootte */
-    cursor: pointer; /* Cursor verandert in een handje */
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Schaduw voor visuele aantrekkelijkheid */
-    transition: background-color 0.3s ease;
-}
-
-.button:hover {
-    background: #388E3C;
-}
-
-/*----------- textarea groter maken -----------*/
-textarea{
-    width: 100%;
-    height: 150px;
-    resize: vertical; /* gebruiker kan zelf hoogte aanpassen */
-    padding: 10px;
-    font-size: 1rem;
-    box-sizing: border-box;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    background-color: #f1f1f1;
-    color: #555;
-}
-
-
-/*-------------------Categorie overzicht------------------*/
-
-.categorieButton
-{
-    padding:15px;
-    width:50%;
-    margin-left:25%;
-    border:none;
-    border-radius:10px;
-    margin-bottom:1%;
-    background-color: #116ca4;
-    color:white;
-    font-size: 20px;
-}
-
-.categorieButton:hover
-{
-    cursor:pointer;
-    background-color: rgba(0, 0, 215, 0.74);
-}
-
-.categorieEditButton
-{
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    font-size: 20px;
-    background-color: #00fff6;
-}
-
-.categorieEditButton:hover
-{
-    cursor: pointer;
-    background-color: rgb(4, 183, 178);
-}
-
-.categorieDeleteButton
-{
-    padding:15px;
-    border:none;
-    border-radius:10px;
-    font-size: 20px;
-    background-color: #ff004d;
-}
-
-.categorieDeleteButton:hover
-{
-    cursor: pointer;
-    background-color:darkred;
-}
-
-.films-container {
-    display: flex;
-    flex-wrap: wrap;      /* springt automatisch naar nieuwe rij */
-    gap: 5px;
-    justify-content: flex-start;
-    margin-top: 20px;
-}
+.scroll-row::-webkit-scrollbar { height: 8px; }
+.scroll-row::-webkit-scrollbar-thumb { background-color: #333; border-radius: 4px; }
 
 .film-card {
-    border: 1px solid #ccc;
+    min-width: 160px;
+    background: #222;
     border-radius: 10px;
-    width: 300px;
-    padding: 15px;
-    background-color: #fff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    cursor: pointer;
-    overflow: hidden;
     text-align: center;
+    padding: 10px;
+    transition: transform 0.2s ease;
 }
-
-.film-card img {
-    width: 100%;
-    height: 200px;
-    object-fit: contain;
-    display: block;
-}
-
-
-.film-card:hover {
-    transform: scale(1.05) translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-}
-
+.film-card:hover { transform: scale(1.05); }
 .film-poster {
     width: 100%;
-    height: 300px;
+    height: 230px;
     object-fit: cover;
-    display: block;
+    border-radius: 8px;
 }
+.subtext { color: #ccc; font-size: 0.9em; }
 
-.film-detail-card {
-    position: relative;
-    width: 100vw;
-    height: 93vh;
-    margin: 0;
-    border-radius: 0;
-    overflow: hidden;
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
-    background-color: #000;
-    z-index: 1;
-}
-
-.film-detail-poster {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-    z-index: 1;
-}
-
-
-.film-detail-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.2) 60%, rgba(0,0,0,0) 100%);
-    z-index: 2;
-}
-
-.film-detail-content {
-    position: relative;
-    z-index: 3;
-    padding: 40px;
-    max-width: 50%;
-    color: #fff;
-}
-
-.film-detail-content h1 {
-    font-size: 3rem;
-    margin-bottom: 15px;
-    font-weight: 700;
-}
-
-.film-detail-content p {
-    margin: 8px 0;
-    font-size: 1.1rem;
-    line-height: 1.5;
-}
-
-.film-detail-buttons {
-    margin-top: 20px;
-}
-
-.film-detail-buttons a {
-    display: inline-block;
-    padding: 12px 20px;
-    margin-right: 10px;
-    background: #ffc400; /* Pathé geel */
-    color: #000;
-    font-weight: 600;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: background 0.3s ease;
-}
-
-.film-detail-buttons a:hover {
-    background: #e0ae00;
-}
-
+/* ------------------- Responsive adjustments ------------------- */
 @media (max-width: 768px) {
-    .film-detail-card {
-        height: auto;
+    .film-detail-content h1 { font-size: 2rem; }
+    .film-detail-content p { font-size: 1rem; }
+    .btn-reserveer { width: 80%; }
+    .film-detail-poster { max-height: 50vh; }
+}
+
+/* ------------------- Animations ------------------- */
+@keyframes fadeIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+/* ------------------- Centering login, registreren, betalen pages ------------------- */
+.center-page {
+    display: flex;
+    justify-content: center; /* horizontal center */
+    align-items: center;     /* vertical center */
+    min-height: calc(100vh - var(--height_navbar)); /* full height minus navbar */
+    padding: 20px;
+}
+
+/* Make cards/forms responsive and centered */
+.center-page .card,
+.center-page .betalen-container,
+.center-page form {
+    margin: 0; /* remove default margins */
+    width: 100%;
+    max-width: 500px; /* keeps form/card narrow on large screens */
+    padding: 30px 40px;
+    box-sizing: border-box;
+}
+
+/* Ensure inputs and buttons scale nicely on smaller screens */
+.center-page input,
+.center-page select,
+.center-page textarea,
+.center-page button {
+    width: 100%;
+    max-width: 100%;
+}
+
+/* For very small screens, reduce padding */
+@media (max-width: 480px) {
+    .center-page .card,
+    .center-page .betalen-container,
+    .center-page form {
+        padding: 20px 15px;
     }
 
-    .film-detail-content {
-        max-width: 100%;
-        padding: 20px;
-    }
-
-    .film-detail-content h1 {
-        font-size: 2rem;
+    .center-page h1,
+    .center-page h2 {
+        font-size: 1.5rem;
     }
 }
-/* Trailer Modal Styles */
-.trailer-modal {
-    display: none;
-    position: fixed;
-    z-index: 5000;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.8);
+
+/* ------------------- Center all main pages ------------------- */
+.center-page {
     display: flex;
     justify-content: center;
     align-items: center;
+    min-height: calc(100vh - var(--height_navbar));
+    padding: 20px;
 }
 
-.trailer-content {
-    background: #000;
-    padding: 10px;
-    border-radius: 8px;
-    max-width: 800px;
-    width: 90%;
-    position: relative;
-}
-
-.trailer-content iframe {
+/* Generic card wrapper for forms / containers */
+.center-page .card,
+.center-page .registreren,
+.center-page .betalen-container {
     width: 100%;
-    height: 450px;
-    border: none;
-}
-
-.close-modal {
-    position: absolute;
-    top: 8px;
-    right: 12px;
-    font-size: 28px;
-    color: white;
-    cursor: pointer;
-}
-
-@media (max-width: 768px) {
-    .film-detail-content {
-        max-width: 100%;
-        padding: 20px;
-    }
-
-    .film-detail-content h1 {
-        font-size: 2rem;
-    }
-
-    .trailer-content iframe {
-        height: 250px;
-    }
-}
-
-.trailer-popup {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0,0,0,0.8);
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-
-.trailer-popup-content {
-    position: relative;
-    background: #000;
-    padding: 10px;
-    border-radius: 8px;
-    max-width: 1200px; /* voor een grotere breedte */
-    width: 90%; /* past aan bij kleinere schermen */
-    max-height: 80%;
-}
-
-
-.trailer-popup-content iframe {
-    width: 100%;
-    height: 60vh;
-}
-
-.close-popup {
-    position: absolute;
-    top: -10px;
-    right: 0;
-    font-size: 30px;
-    color: #fff;
-    cursor: pointer;
-}
-
-
-.film-detail-overlay p { margin: 5px 0; }
-
-.btn-reserveer {
-    display: inline-block;
-    padding: 10px 15px;
-    background: #007bff;
-    color: white;
-    border-radius: 5px;
-    text-decoration: none;
-    transition: background 0.3s ease;
-}
-
-.btn-reserveer:hover {
-    background: #0056b3;
-}
-
-.navbar .divider {
-    height: 1px;
-    background-color: #ccc;
-    margin: 5px 0;
-    list-style: none;
-    pointer-events: none; /* not clickable */
-}
-
-/* === Betalen Pagina Styles === */
-.betalen-container {
+    max-width: 600px;
+    padding: 30px 40px;
+    box-sizing: border-box;
+    border-radius: 20px;
+    background: var(--color_card_bg);
+    box-shadow: 0 0 25px var(--color_card_shadow);
     text-align: center;
-    background: #ffffff;
-    padding: 40px;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    max-width: 400px;
-    margin: 120px auto;
-}
-
-.betalen-container h1 {
-    color: #333;
-}
-
-.betalen-container p {
-    font-size: 18px;
-    color: #555;
-}
-
-.betalen-button {
-    background-color: #4CAF50;
-    color: white;
-    padding: 12px 25px;
-    font-size: 16px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    margin-top: 15px;
-    transition: background-color 0.2s ease-in-out;
-}
-
-.betalen-button:hover {
-    background-color: #45a049;
-}
-
-/* === Voorstelling Toevoegen Styles === */
-.voorstelling-container {
-    background: #222;
     color: #fff;
-    padding: 25px;
-    border-radius: 10px;
-    max-width: 550px;
-    margin: 80px auto;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.7s ease-in-out;
 }
 
-.voorstelling-container h2 {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-.voorstelling-container form {
-    display: flex;
-    flex-direction: column;
-}
-
-.voorstelling-container input,
-.voorstelling-container select,
-.voorstelling-container button {
-    width: 100%;
-    padding: 10px;
-    margin-bottom: 12px;
-    border: none;
-    border-radius: 5px;
-}
-
-.voorstelling-container button {
-    background: #00cc00;
-    color: #fff;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.voorstelling-container button:hover {
-    background: #009900;
-}
-
-.alert {
-    padding: 10px;
-    margin-bottom: 15px;
-    border-radius: 5px;
-    text-align: center;
-}
-
-.alert-success {
-    background: #00cc00;
-    color: white;
-}
-
-.alert-danger {
-    background: #cc0000;
-    color: white;
-}
-
+/* ------------------- Zaal / seats styling ------------------- */
 .zaal {
     display: flex;
     flex-direction: column;
@@ -770,8 +358,175 @@ textarea{
     padding: 10px;
     background: #111;
     border-radius: 10px;
-    max-width: 100%;
-    max-height: calc(100vh - 200px); /* vak vult bijna het scherm, minus wat ruimte voor formulier en padding */
-    overflow-x: auto;
-    overflow-y: auto;
+    margin-top: 15px;
+}
+
+.rij {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+}
+
+.rij-label {
+    width: 25px;
+    font-weight: bold;
+    color: white;
+    margin-right: 10px;
+    text-align: right;
+}
+
+.stoel {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 5px;
+    font-size: 12px;
+    user-select: none;
+    transition: all 0.2s;
+}
+
+.stoel input { display: none; }
+
+.stoel.available { background: #4CAF50; color: white; cursor: pointer; }
+.stoel.available:hover { background: #2196F3; }
+.stoel.available:has(input:checked) { background: #2196F3; }
+
+.stoel.taken { background: #f44336; color: white; cursor: not-allowed; }
+.stoel.inactive { background: #555; color: #ccc; cursor: not-allowed; }
+
+/* ------------------- Buttons ------------------- */
+.center-page button,
+.center-page .aanmelden_login,
+.center-page .betalen-button {
+    padding: 10px 25px;
+    border: none;
+    border-radius: 8px;
+    background: var(--color_primary);
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.center-page button:hover,
+.center-page .aanmelden_login:hover,
+.center-page .betalen-button:hover {
+    transform: scale(1.05);
+    background: #ff3b3b; /* hover red */
+}
+
+/* Disabled state */
+.center-page button:disabled,
+.center-page .aanmelden_login:disabled,
+.center-page .betalen-button:disabled {
+    background: #666;
+    cursor: not-allowed;
+}
+
+/* ------------------- Responsive adjustments ------------------- */
+@media(max-width:768px){
+    .center-page .card,
+    .center-page .registreren,
+    .center-page .betalen-container {
+        padding: 20px 25px;
+    }
+}
+
+@media(max-width:600px){
+    .stoel { width: 30px; height: 30px; line-height: 30px; font-size: 10px; }
+    .rij-label { width: 20px; margin-right: 5px; font-size: 12px; }
+}
+
+.beheer-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    background-color: #1c1c1c;
+    color: #fff;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+.beheer-table th, .beheer-table td {
+    padding: 8px 12px;
+    border: 1px solid #444;
+    text-align: left;
+}
+
+.beheer-table th {
+    background-color: #ff4c4c; /* red header like your green->red */
+}
+
+.beheer-table tr:nth-child(even) {
+    background-color: #2e2e2e;
+}
+
+.beheer-table tr:hover {
+    background-color: #3a3a3a;
+}
+/* Fixed size for film photos */
+.table-img-fixed {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+}
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    width: 100%;
+    padding-right: 40px; /* space for icon */
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    width: 24px;
+    height: 24px;
+}
+/* ------------------- Confirm area ------------------- */
+.confirm {
+    margin-top: 22px;
+    display: flex;
+    flex-direction: column; /* stack vertically */
+    align-items: center;    /* center horizontally */
+    gap: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed rgba(255,255,255,0.04);
+}
+
+/* Confirm left text stays centered */
+.confirm-left {
+    text-align: center;
+}
+
+/* Button styling */
+.confirm-btn {
+    width: auto;           /* allow natural size */
+    min-width: 200px;      /* optional: keep decent size */
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 0;
+    font-size: 15px;
+    cursor: pointer;
+    background: var(--color_primary);
+    color: #fff;
+    box-shadow: 0 8px 18px rgba(76,175,80,0.12);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.confirm-btn:active {
+    transform: translateY(1px);
+}
+
+.confirm-btn:hover {
+    transform: scale(1.05);
+    background: #ff3b3b; /* optional hover red */
 }
