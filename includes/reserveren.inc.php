@@ -2,13 +2,24 @@
 if (session_status() == PHP_SESSION_NONE) {
     session_start();
 }
-include "connection/connection.php";
+include "connection/connection.php"; // Zorg dat dit pad klopt!
 
-// Alleen medewerkers toegang
-$allowed_roles = ['2', '3', '4'];
+// --- Veiligheidscheck (optioneel) ---
+// $allowed_roles = ['2', '3', '4'];
+// if (!isset($_SESSION['user_role']) || !in_array($_SESSION['user_role'], $_SESSION['user_role'])) {
+//     header('Location: index.php?page=login&error=Geen toegang');
+//     exit;
+// }
 
-// Status-ID ophalen
+// Status-ID ophalen:
+// ID 2 ('gereserveerd') wordt gebruikt voor de definitieve reservering.
+// Dit wordt niet gebruikt in de POST-logica, maar blijft hier voor referentie.
 $status_gereserveerd = $pdo->query("SELECT id FROM statusreserveer WHERE status='gereserveerd'")->fetchColumn();
+
+// ✅ CRUCIALE FIX: HAAL DE TIJDELIJKE STATUS OP
+// Gebruik deze status ID voor reserveringen die nog betaald moeten worden.
+$status_tijdelijk = $pdo->query("SELECT id FROM statusreserveer WHERE status='Tijdelijk' OR status='bezig'")->fetchColumn();
+
 
 // Voorstellingen ophalen
 $voorstellingen = $pdo->query("
@@ -20,16 +31,27 @@ $voorstellingen = $pdo->query("
 
 // Init
 $message = '';
-$selectedVoorstelling = $_POST['voorstelling_id'] ?? null;
+$selectedVoorstelling = $_POST['voorstelling_id'] ?? ($_GET['voorstelling_id'] ?? null);
+$klant_naam = $_POST['klant_naam'] ?? '';
+$klant_email = $_POST['klant_email'] ?? '';
+$selectedSeats = $_POST['selectedSeats'] ?? [];
+
 $stoelen = [];
 $zaalnummer = '';
 
 // Haal stoelen op als voorstelling is gekozen
 if ($selectedVoorstelling) {
-    $stmt = $pdo->prepare("SELECT * FROM stoelen WHERE voorstelling_id=:vid ORDER BY rij, stoelnummer");
+    // 1. Haal de stoelen direct op basis van voorstelling_id, en sorteer ze.
+    $stmt = $pdo->prepare("
+        SELECT id, rij, stoelnummer, beschikbaar 
+        FROM stoelen 
+        WHERE voorstelling_id = :vid 
+        ORDER BY rij, stoelnummer
+    ");
     $stmt->execute([':vid' => $selectedVoorstelling]);
     $stoelen = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
+    // 2. Haal het zaalnummer op voor de weergave
     $stmt = $pdo->prepare("SELECT zaalnummer FROM voorstellingen WHERE id=:vid");
     $stmt->execute([':vid' => $selectedVoorstelling]);
     $zaalnummer = $stmt->fetchColumn();
@@ -37,6 +59,8 @@ if ($selectedVoorstelling) {
 
 // Verwerking reservering
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
+
+    // Klantgegevens worden behouden na een POST
     $klant_naam = trim($_POST['klant_naam'] ?? '');
     $klant_email = trim($_POST['klant_email'] ?? '');
     $selectedSeats = $_POST['selectedSeats'] ?? [];
@@ -46,30 +70,63 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
     } else {
         try {
             $pdo->beginTransaction();
+            $successCount = 0;
+
+            // ✅ BEREKEN VERVALTIJD: 15 minuten in de toekomst
+            $verval_tijd = date('Y-m-d H:i:s', strtotime('+15 minutes'));
+
+            // Loop door alle geselecteerde stoelen
             foreach ($selectedSeats as $stoel_id) {
+
+                // 1. Controleer of de stoel nog beschikbaar is in de stoelen tabel
                 $check = $pdo->prepare("SELECT beschikbaar FROM stoelen WHERE id=:id FOR UPDATE");
                 $check->execute([':id' => $stoel_id]);
                 $vrij = $check->fetchColumn();
 
                 if ($vrij == 1) {
+
+                    // 2. MARKEREN ALS ONBESCHIKBAAR in de 'stoelen' tabel (de stoel is immers bezet, tijdelijk of permanent)
                     $pdo->prepare("UPDATE stoelen SET beschikbaar=0 WHERE id=:id")->execute([':id' => $stoel_id]);
 
+                    // 3. INVOEREN in de 'gereserveerd' tabel MET de TIJDELIJKE status en VERVALTIJD
                     $stmt = $pdo->prepare("
-                        INSERT INTO gereserveerd (FKfilmid, statusID)
-                        VALUES ((SELECT film_id FROM voorstellingen WHERE id=:vid), :status)
+                        INSERT INTO gereserveerd (user_id, statusID, verval_tijd, voorstelling_id, stoel_id)
+                        VALUES (NULL, :status, :verval, :vid, :stoelid)
                     ");
-                    $stmt->execute([':vid' => $selectedVoorstelling, ':status' => $status_gereserveerd]);
+
+                    $stmt->execute([
+                        // ✅ FIX: Gebruik de TIJDELIJKE status ID
+                        ':status' => $status_tijdelijk,
+                        ':verval' => $verval_tijd,
+                        ':vid' => $selectedVoorstelling,
+                        ':stoelid' => $stoel_id
+                    ]);
+                    $successCount++;
                 }
             }
-            $pdo->commit();
-            $message = "<p style='color:lime;'>Reservering voltooid voor $klant_naam!</p>";
 
-            // Redirect naar betaalpagina
-            header('Location: index.php?page=betalen_medewerker');
-            exit;
+            $pdo->commit();
+
+            if ($successCount > 0) {
+                // Sla details op voor de betaalpagina om te tonen wat er betaald moet worden
+                $_SESSION['medewerker_reservering'] = [
+                    'voorstelling_id' => $selectedVoorstelling,
+                    'stoel_ids' => $selectedSeats,
+                    'count' => $successCount,
+                    'naam' => $klant_naam,
+                    'email' => $klant_email
+                ];
+
+                // Redirect naar de betaalpagina
+                header('Location: index.php?page=betalen_medewerker&success=true');
+                exit;
+            } else {
+                $message = "<p style='color:red;'>Geen stoelen gereserveerd. Ze waren mogelijk net bezet.</p>";
+            }
+
         } catch (Exception $e) {
             $pdo->rollBack();
-            $message = "<p style='color:red;'>Fout: " . $e->getMessage() . "</p>";
+            $message = "<p style='color:red;'>Fout bij reserveren: " . htmlspecialchars($e->getMessage()) . "</p>";
         }
     }
 }
@@ -90,19 +147,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
     </select>
     <br><br>
 
-    <!-- Altijd zichtbaar formulier -->
     <label>Klantnaam:</label><br>
-    <input type="text" name="klant_naam" value="<?= htmlspecialchars($klant_naam ?? '') ?>" <?= $selectedVoorstelling ? '' : 'disabled' ?> required><br><br>
+    <input type="text" name="klant_naam" value="<?= htmlspecialchars($klant_naam) ?>" <?= $selectedVoorstelling ? '' : 'disabled' ?> required><br><br>
 
     <label>Klant e-mail:</label><br>
-    <input type="email" name="klant_email" value="<?= htmlspecialchars($klant_email ?? '') ?>" <?= $selectedVoorstelling ? '' : 'disabled' ?> required><br><br>
+    <input type="email" name="klant_email" value="<?= htmlspecialchars($klant_email) ?>" <?= $selectedVoorstelling ? '' : 'disabled' ?> required><br><br>
 
     <p>Geselecteerde zaal: <strong><?= $zaalnummer ?: 'Nog geen zaal geselecteerd' ?></strong></p>
     <p>Selecteer stoelen:</p>
 
     <div class="zaal">
         <?php
-        if ($selectedVoorstelling && $stoelen) {
+        if ($selectedVoorstelling && !empty($stoelen)) {
             $currentRow = '';
             foreach ($stoelen as $stoel) {
                 if ($stoel['rij'] !== $currentRow) {
@@ -111,9 +167,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
                     echo "<div class='rij'>";
                     echo "<span class='rij-label'>{$currentRow}</span>";
                 }
-                $checked = in_array($stoel['id'], $selectedSeats ?? []) ? 'checked' : '';
-                $disabled = !$stoel['beschikbaar'] ? 'disabled' : '';
-                $class = $stoel['beschikbaar'] ? 'available' : 'taken';
+
+                // Bezettingsstatus komt direct uit de 'stoelen' tabel
+                $bezet = $stoel['beschikbaar'] == 0;
+
+                $disabled = $bezet ? 'disabled' : '';
+                // Hou de checkbox aangevinkt na POST, tenzij hij bezet is
+                $checked = in_array($stoel['id'], $selectedSeats) && !$bezet ? 'checked' : '';
+                $class = $bezet ? 'taken' : 'available';
+
                 echo "<label class='stoel $class'>
                         <input type='checkbox' name='selectedSeats[]' value='{$stoel['id']}' $disabled $checked>
                         {$stoel['stoelnummer']}
@@ -121,7 +183,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
             }
             if ($currentRow !== '') echo "</div>";
         } else {
-            // Geen voorstelling: toon lege (grijze) zaal
+            // Geen voorstelling of geen stoelen gevonden (val terug op grijze weergave)
             for ($r = 'A'; $r <= 'E'; $r++) {
                 echo "<div class='rij'><span class='rij-label'>$r</span>";
                 for ($i = 1; $i <= 8; $i++) {
@@ -172,13 +234,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reserveren'])) {
         font-size: 12px;
         user-select: none;
         transition: all 0.2s;
+        position: relative;
     }
 
     .stoel input {
         display: none;
     }
 
-    .stoel.available
+    .stoel.available {
         background: #4CAF50;
         color: white;
         cursor: pointer;
