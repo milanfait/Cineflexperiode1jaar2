@@ -25,7 +25,7 @@ $films = $stmt->fetchAll();
         <th>Foto</th>
         <th>Film naam</th>
         <th>Cast</th>
-        <th>Directeur</th>
+        <th>Regisseur</th>
         <th>Releasedate</th>
         <th>Lengte</th>
         <th>Genre</th>
@@ -51,6 +51,8 @@ $films = $stmt->fetchAll();
                 <td><?= $film['genre_naam'] ?></td>
                 <td><?= $film['locatie'] ?></td>
                 <td>
+                    <a href="index.php?page=film_beheren&id=<?= $film['id'] ?>">Bewerken</a>
+
                     <span onclick="if(confirm('Weet je het zeker?')) window.location.href='php/film_verwijderen.php?id=<?= $film['id'] ?>'" class="beheer-button">Verwijderen</span>
                 </td>
             </tr>
@@ -59,3 +61,17 @@ $films = $stmt->fetchAll();
 </table>
 
 <a href="index.php?page=film_toevoegen" class="button">Toevoegen</a>
+
+<script>
+
+    function onClickFn(id) {
+        if(confirm('weet je het zeker ?')) {
+            console.log('yes');
+            window.location.href = 'php/film_verwijderen.php?id=' + id
+        } else {
+            console.log('no');
+        }
+    }
+</script>
+
+

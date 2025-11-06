@@ -48,7 +48,7 @@ $film = $stmt->fetch();
     </div>
 
     <div class="form-group">
-        <label>Directuer *</label>
+        <label>Regisseur *</label>
         <input type="text" name="directeur" value="<?= $film['directeur'] ?>"   required>
     </div>
 
@@ -79,7 +79,7 @@ $film = $stmt->fetch();
 
     <div class="form-group">
         <label>Locatie *</label>
-        <input type="number" name="locatie" value="<?= $film['locatie'] ?>"   required>
+        <input type="text" name="locatie" value="<?= $film['locatie'] ?>"   required>
     </div>
 
     <button type="submit" class="aanmelden_login">Opslaan</button>

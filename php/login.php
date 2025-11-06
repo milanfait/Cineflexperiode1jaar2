@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Doorverwijzen op basis van rol
             switch ($user['roleid']) {
                 case 1:
-                    header('Location: ../index.php?page=klant_overzicht');
+                    header('Location: ../index.php?page=home');
                     break;
                 case 2:
                     header('Location: ../index.php?page=reserveren');

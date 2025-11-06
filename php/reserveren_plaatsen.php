@@ -2,8 +2,6 @@
 session_start();
 include "../connection/connection.php";
 
-
-
 // ✅ Check formulier
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['reserveren'])) {
     die("❌ Ongeldige aanvraag.");
@@ -11,33 +9,33 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !isset($_POST['reserveren'])) {
 
 // ✅ Ophalen van gegevens
 $film_id = $_POST['film_id'] ?? null;
-$info_id = $_POST['voorstelling_id'] ?? null;
 
-if (empty($film_id) || empty($info_id)) {
-    die("⚠️ Kies een film en voorstelling.");
+if (empty($film_id)) {
+    die("⚠️ Kies een film.");
 }
 
-// ✅ Film & voorstelling valideren
+// ✅ Film valideren
 $stmt = $pdo->prepare("SELECT id FROM films WHERE id = :id");
 $stmt->execute([':id' => $film_id]);
 if (!$stmt->fetch()) die("❌ Ongeldige film-ID.");
 
-$stmt = $pdo->prepare("SELECT id FROM reserveren_info WHERE id = :id");
-$stmt->execute([':id' => $info_id]);
-if (!$stmt->fetch()) die("❌ Ongeldige voorstelling-ID.");
+// ✅ Status-ID ophalen voor 'gereserveerd'
+$status_gereserveerd = $pdo->query("SELECT id FROM statusreserveer WHERE status='gereserveerd'")->fetchColumn();
 
-// ✅ Opslaan in database
+// ✅ Opslaan in de gereserveerd tabel
 try {
-    $sql = "INSERT INTO reserveren (film_id, info_id)
-            VALUES (:film_id, :info_id)";
+    $sql = "INSERT INTO gereserveerd (FKfilmid, statusID) VALUES (:film_id, :status_id)";
     $stmt = $pdo->prepare($sql);
     $stmt->execute([
         ':film_id' => $film_id,
-        ':info_id' => $info_id,
+        ':status_id' => $status_gereserveerd
     ]);
 
+    // Redirect naar betaalpagina
     header("Location: ../index.php?page=betalen");
     exit;
 } catch (PDOException $e) {
     die("💥 Databasefout: " . $e->getMessage());
 }
+?>
+x
