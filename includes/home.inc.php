@@ -77,6 +77,7 @@ $top_movies = $top_stmt->fetchAll();
                     <?php else: ?>
                         <img src="uploads/placeholder.jpg" alt="Geen afbeelding" class="film-poster">
                     <?php endif; ?>
+
                     <h3><?= htmlspecialchars($film['titel']) ?></h3>
                 </a>
             </div>
