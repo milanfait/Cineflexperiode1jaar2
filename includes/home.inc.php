@@ -23,13 +23,15 @@ $genres = $genre_stmt->fetchAll();
 
 // Top Movies (by seats sold)
 // Top Movies (by total reservations)
+// Top Movies (AANBEVOLEN: Koppel via voorstellingen, want je boekt voorstellingen, niet films)
 $top_sql = "SELECT 
                 f.*, 
                 g.genre_naam, 
                 COUNT(r.id) AS totaal_verkocht
             FROM films f
             JOIN genre g ON f.genre = g.genre_id
-            LEFT JOIN gereserveerd r ON f.id = r.FKfilmid
+            LEFT JOIN voorstellingen v ON f.id = v.film_id  /* Koppel Film aan Voorstelling */
+            LEFT JOIN gereserveerd r ON v.id = r.voorstelling_id /* Koppel Voorstelling aan Reservering */
             GROUP BY f.id
             ORDER BY totaal_verkocht DESC
             LIMIT 10";
