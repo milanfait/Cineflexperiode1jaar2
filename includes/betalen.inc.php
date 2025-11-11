@@ -3,16 +3,16 @@
         <h1>Kies een betaalmethode</h1>
         <div class="payment-options">
             <div class="payment-option" data-method="PayPal">
-                <img src="../img/paypal.png" alt="PayPal">
+                PayPal
             </div>
             <div class="payment-option" data-method="Creditcard">
-                <img src="../img/creditcard.png" alt="Creditcard">
+                Creditcard
             </div>
             <div class="payment-option" data-method="iDEAL">
-                <img src="../img/ideal.png" alt="iDEAL">
+                iDEAL
             </div>
             <div class="payment-option" data-method="Apple Pay">
-                <img src="../img/applepay.png" alt="Apple Pay">
+                Apple Pay
             </div>
         </div>
 

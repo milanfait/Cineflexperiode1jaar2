@@ -53,6 +53,9 @@ $genres = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </li>
 
+        <li>
+        <a href="index.php?page=klanten_overzicht_reserveren" class="dropbtn">reserveren overzicht</a>
+        </li>
         <li class="right dropdown">
             <a href="php/uitlog.php" class="dropbtn">Uitloggen</a>
         </li>

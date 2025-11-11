@@ -56,7 +56,7 @@ try {
         if ($check_reserved->rowCount() == 0) {
             $stmt = $pdo->prepare("
                 INSERT INTO gereserveerd (user_id, statusID, verval_tijd, voorstelling_id, stoel_id)
-                VALUES (:user_id, :status_id, NOW() + INTERVAL 1 MINUTE, :voorstelling_id, :stoel_id)
+                VALUES (:user_id, :status_id, NOW() + INTERVAL 10 MINUTE, :voorstelling_id, :stoel_id)
             ");
 
             $stmt->execute([
